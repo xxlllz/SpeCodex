@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specodex"
+version = "0.1.0"
+description = "SpeCodex: evolving code agents for structure elucidation from multiple raw spectra"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0",
+    "numpy>=1.24,<2.4",
+    "scipy>=1.10",
+    "rdkit>=2023.9",
+    "pytest>=7",     # the main agent runs its cross-spectrum unit tests with pytest
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+specodex = "specodex.cli:main"
